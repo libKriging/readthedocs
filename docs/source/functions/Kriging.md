@@ -31,7 +31,7 @@ Just build the model:
 * Julia
     ```julia
     k = Kriging("matern3_2")
-    # later: fit(k, y, X; noise=nothing)
+    # later: fit!(k, y, X; noise=nothing)
     ```
 
 or build and fit at the same time:
@@ -39,25 +39,26 @@ or build and fit at the same time:
 * Python
     ```python
     k = Kriging(y, X, kernel="matern3_2", regmodel="constant",
-                normalize=False, optim="BFGS", objective="LL",
-                parameters=None, noise=None)
+                normalize=False, optim="BFGS4", objective="LL",
+                parameters={}, noise=None, method="exact")
     ```
 * R
     ```r
     k <- Kriging(y, X, kernel = "matern3_2", regmodel = "constant",
-                 normalize = FALSE, optim = "BFGS", objective = "LL",
-                 parameters = NULL, noise = NULL)
+                 normalize = FALSE, optim = "BFGS4", objective = "LL",
+                 parameters = NULL, noise = NULL, method = "exact")
     ```
 * Matlab/Octave
     ```octave
     k = Kriging(y, X, kernel = "matern3_2", regmodel = "constant", ...
-                normalize = false, optim = "BFGS", objective = "LL", ...
-                parameters = [], noise = [])
+                normalize = false, optim = "BFGS4", objective = "LL", ...
+                parameters = [], noise = [], method = "exact")
     ```
 * Julia
     ```julia
     k = Kriging(y, X, "matern3_2"; regmodel="constant", normalize=false,
-                optim="BFGS", objective="LL", parameters=nothing, noise=nothing)
+                optim="BFGS4", objective="LL", parameters=nothing, noise=nothing,
+                method="exact")
     ```
 
 ## Arguments
@@ -69,10 +70,11 @@ Argument      |Description
 `kernel`     |     Character defining the covariance model: `"gauss"` , `"exp"` , `"matern3_2"` , `"matern5_2"`.
 `regmodel`     |     Universal Kriging linear trend: `"constant"`, `"linear"`, `"interactive"`, `"quadratic"`.
 `normalize`     |     Logical. If `TRUE` both the input matrix `X` and the response `y` in normalized to take values in the interval $[0, 1]$ .
-`optim`     |     Character giving the Optimization method used to fit hyper-parameters. Possible values are: `"BFGS"` , `"Newton"` and `"none"` , the later simply keeping the values given in `parameters` . The method `"BFGS"` uses the gradient of the objective (note that `"BGFS10"` means 10 multi-start of BFGS). The method `"Newton"` uses both the gradient and the Hessian of the objective.
-`objective`     |     Character giving the objective function to optimize. Possible values are: `"LL"` for the Log-Likelihood, `"LOO"` for the Leave-One-Out sum of squares, `"LMP"` for the Log-Marginal Posterior, and `"LLVecchia"` or `"LLVecchia(m)"` for the [Vecchia approximated log-likelihood](vecchia.Kriging) with `m` conditioning neighbors (default 30) — $O(n\,m^3)$ per evaluation instead of $O(n^3)$, recommended for large designs in low dimension.
+`optim`     |     Character giving the optimization method used to fit hyper-parameters: `"BFGSk"` (default `"BFGS4"`: L-BFGS-B from `k` starting points run in parallel, the best kept; `"BFGS"` is a single start) or `"none"`, the latter simply keeping the values given in `parameters`. The default was `"BFGS"` up to 1.2.
+`objective`     |     Character giving the objective function to optimize: `"LL"` for the Log-Likelihood, `"LOO"` for the Leave-One-Out sum of squares, `"LMP"` for the Log-Marginal Posterior. `"LLVecchia(m)"` and `"LLNystrom(k)"` (removed in 2.0) raise an error: use `objective = "LL"` with `method = "vecchia(m)"` or `method = "nystrom(k)"`.
 `parameters`     |     Initial values for the hyper-parameters. When provided this must be named list with elements `"sigma2"`  and `"theta"` containing the initial value(s) for the variance and for the range parameters. If `theta` is a matrix with more than one row, each row is used as a starting point for optimization.
 `noise`     |     Either a numeric vector of per-observation noise variances, `"nugget"` to estimate a homogeneous nugget, or `NULL` (default) for noise-free interpolation.
+`method`     |     Character, how the covariance is evaluated, for the fit and for what the model keeps afterwards: `"exact"` (default), `"vecchia"` / `"vecchia(m)"` for the [Vecchia approximation](vecchia.Kriging) with `m` conditioning neighbors (default 30; $O(n\,m^3)$ per evaluation, for large designs in low dimension), `"nystrom"` / `"nystrom(k)"` for the [Nystrom low-rank approximation](nystrom.Kriging) of rank `k` (default 50; $O(n\,k^2)$). An approximate fit keeps no exact factorization: `predict`, `simulate`, `logLikelihood`, `leaveOneOut` and `logMargPost` then take the same `method`. Approximate methods are implemented for the objectives `"LL"`, `"LOO"` and `"LMP"` (noise-free models), and for `"LL"` with the noise models.
 
 :::{seealso}
 {ref}`noise-strategies` — overview of the three `noise` modes, with links to the dedicated examples.

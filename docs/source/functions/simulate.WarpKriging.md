@@ -11,7 +11,7 @@ Simulate from a `WarpKriging` Model Object.
 * Python
     ```python
     # wk = WarpKriging(...)
-    wk.simulate(nsim = 1, seed = 123, x)
+    wk.simulate(nsim = 1, seed = 123, X = x)
     ```
 * R
     ```r
@@ -27,7 +27,7 @@ Simulate from a `WarpKriging` Model Object.
 * Julia
     ```julia
     # wk = WarpKriging(...)
-    s = simulate(wk, nsim=1, seed=123, x)
+    s = simulate(wk, 1, 123, x)
     ```
 
 

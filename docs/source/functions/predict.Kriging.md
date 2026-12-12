@@ -27,7 +27,7 @@ Predict from a `Kriging` Model Object
 * Julia
     ```julia
     # k = Kriging(...)
-    p = predict(k, x, return_stdev=true, return_cov=false, return_deriv=false)
+    p = predict(k, x; return_stdev=true, return_cov=false, return_deriv=false)
     println(p.mean)
     println(p.stdev)
     ```
@@ -40,6 +40,7 @@ Argument      |Description
 `return_stdev`     |     `Logical` . If `TRUE` the standard deviation is returned.
 `return_cov`     |     `Logical` . If `TRUE` the covariance matrix of the predictions is returned.
 `return_deriv`     |     `Logical` . If `TRUE` the derivatives of mean and sd of the predictions are returned.
+`method`     |     `"exact"` (default; needs a `method = "exact"` fit), `"vecchia"` / `"vecchia(m)"` (local [Vecchia](vecchia.Kriging) predictor, usable after any fit) or `"nystrom"` (needs a [Nystrom](nystrom.Kriging) fit; mean and sd only). Never chosen implicitly: after an approximate fit the default `"exact"` raises an error.
 
 
 ## Details

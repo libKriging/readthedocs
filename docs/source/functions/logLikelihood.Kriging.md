@@ -26,7 +26,7 @@ Get the Maximized Log-Likelihood of a `Kriging` Model Object
 * Julia
     ```julia
     # k = Kriging(...)
-    ll = logLikelihood(k)
+    ll = log_likelihood(k)
     ```
 
 ## Details

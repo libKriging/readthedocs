@@ -27,7 +27,7 @@ Get the Minimized Leave-One-Out Sum of Squares of a `Kriging` Model
 * Julia
     ```julia
     # k = Kriging(...)
-    loo = leaveOneOut(k)
+    loo = leave_one_out(k)
     ```
 
 

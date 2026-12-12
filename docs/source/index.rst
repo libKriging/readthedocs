@@ -23,12 +23,12 @@ Main features of libKriging are:
     * ``NestedKriging`` divide-and-conquer class: PoE/gPoE/BCM/rBCM and the
       optimal (interpolating) nested-kriging aggregation, k-means or random
       partition, WarpKriging submodels supported
-    * Vecchia approximated log-likelihood as a plain fit objective
-      (``objective = "LLVecchia(m)"``), with local prediction and a
-      factorization-free "light" mode at C++ level
-    * Nystrom (global low-rank) approximated log-likelihood as a plain fit
-      objective (``objective = "LLNystrom(k)"``), with low-rank prediction,
-      simulation and update
+    * Vecchia approximation as a fit method (``method = "vecchia(m)"``, for
+      the ``LL``, ``LOO`` and ``LMP`` objectives), with local prediction,
+      never building the exact factorization
+    * Nystrom (global low-rank) approximation as a fit method
+      (``method = "nystrom(k)"``), with low-rank prediction, simulation and
+      update
     * ``subsetOfData``: k-means (or random) pre-fit row-subsetting of large designs
 * Ports and comparisons with established Kriging libraries:
     * https://CRAN.R-project.org/package=DiceKriging
@@ -46,6 +46,11 @@ Main features of libKriging are:
     * Julia: https://github.com/libKriging/JLibKriging.jl
 
 Check out the :doc:`usage` section for further information, and how to :ref:`install` the project.
+
+.. note::
+
+   **Upgrading from 1.x?** Version 2.0 changes defaults, fitted results and some
+   APIs: see the `migration guide <https://github.com/libKriging/libKriging/blob/master/docs/Migration-2.0.md>`_.
 
 .. note::
 

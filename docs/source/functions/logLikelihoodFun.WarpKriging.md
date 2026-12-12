@@ -13,23 +13,23 @@ model at an arbitrary value of the GP range parameters $\theta$
 * Python
     ```python
     # wk = WarpKriging(...)
-    wk.logLikelihoodFun(theta, return_grad = True, return_hess = False)
+    wk.logLikelihoodFun(theta, return_grad = True)
     ```
 * R
     ```r
     # wk <- WarpKriging(...)
-    wk$logLikelihoodFun(theta, return_grad = TRUE, return_hess = FALSE)
+    wk$logLikelihoodFun(theta, return_grad = TRUE)
     ```
 * Matlab/Octave
     ```octave
     % wk = WarpKriging(...)
-    wk.logLikelihoodFun(theta, return_grad = true, return_hess = false)
+    wk.logLikelihoodFun(theta, return_grad = true)
     ```
 
 * Julia
     ```julia
     # wk = WarpKriging(...)
-    result = logLikelihoodFun(wk, theta, return_grad=false, return_hess=false)
+    result = log_likelihood_fun(wk, theta; return_grad=false)
     ```
 
 
@@ -39,7 +39,8 @@ Argument      |Description
 ------------- |----------------
 `theta`     |     Value of the range parameters at which to evaluate the log-likelihood.
 `return_grad`     |     Logical. If `TRUE` the analytical gradient with respect to $\log\theta$ is returned.
-`return_hess`     |     Logical. If `TRUE` the Hessian is returned.
+
+The Hessian was removed in 2.0: Python returns `(ll, grad)`, Julia `(ll=, grad=)`.
 
 
 ## Details
@@ -52,8 +53,8 @@ $\theta$ alone.
 
 ## Value
 
-A list with fields `logLikelihood`, optionally `logLikelihoodGrad`
-(vector w.r.t. $\log\theta$) and `logLikelihoodHess`.
+A list with fields `logLikelihood` and optionally `logLikelihoodGrad`
+(vector w.r.t. $\log\theta$).
 
 ## Examples
 

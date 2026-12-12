@@ -27,7 +27,7 @@ Compute Leave-One-Out (LOO) errors vector for an object
 * Julia
     ```julia
     # k = Kriging(...)
-    result = leaveOneOutVec(k, theta)
+    result = leave_one_out_vec(k, theta)
     ```
 
 

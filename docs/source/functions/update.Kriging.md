@@ -27,7 +27,7 @@ Update a `Kriging` model object with new points (added permanently).
 * Julia
     ```julia
     # k = Kriging(...)
-    update(k, y_u, X_u, refit=true)
+    update!(k, y_u, X_u; refit=true)
     ```
 
 ## Arguments

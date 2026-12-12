@@ -27,25 +27,26 @@ for $p$ groups.
     k = NestedKriging(y, X, kernel="matern5_2", nb_groups=8,
                       aggregation="NK", partition="kmeans", seed=123,
                       regmodel="constant", optim="BFGS", objective="LL",
-                      parameters=None, warping=[])
+                      parameters={}, warping=[], method="exact")
     ```
 * R
     ```r
     k <- NestedKriging(y, X, kernel = "matern5_2", nb_groups = 8,
                        aggregation = "NK", partition = "kmeans", seed = 123,
                        regmodel = "constant", optim = "BFGS", objective = "LL",
-                       parameters = NULL, warping = NULL)
+                       parameters = NULL, warping = NULL, method = "exact")
     ```
 * Matlab/Octave
     ```octave
     k = NestedKriging(y, X, "matern5_2", 8, "NK", "kmeans", 123, ...
-                      "constant", "BFGS", "LL", [], {})
+                      "constant", "BFGS", "LL", [], {}, "exact")
     ```
 * Julia
     ```julia
     k = NestedKriging(y, X, "matern5_2", 8; aggregation="NK",
                       partition="kmeans", seed=123, regmodel="constant",
-                      optim="BFGS", objective="LL", warping=String[])
+                      optim="BFGS", objective="LL", warping=String[],
+                      method="exact")
     ```
 
 
@@ -62,9 +63,10 @@ Argument      |Description
 `seed`     |     Integer seed for the partition (and hyper-parameter subsampling), for reproducibility.
 `regmodel`     |     Universal Kriging linear trend. `"NK"` aggregation requires `"constant"`; the PoE family accepts any trend.
 `optim`     |     Optimization method for the submodel hyper-parameters: `"BFGS"` (default) or `"none"`.
-`objective`     |     `"LL"` (default), `"LOO"`, `"LMP"` — or `"LLVecchia(m)"`: the common prior $(\theta, \sigma^2, \beta)$ is then estimated by **one global Vecchia fit** in $O(n\,m^3)$ (cross-group information, one optimization instead of $p$) and every submodel is fitted in closed form on the seeded prior.
+`objective`     |     `"LL"` (default), `"LOO"` or `"LMP"`. `"LLVecchia(m)"` (removed in 2.0) raises an error: use `"LL"` with `method = "vecchia(m)"`.
 `parameters`     |     Initial or fixed values for the hyper-parameters (named list with `"sigma2"`, `"theta"`, `"beta"`).
-`warping`     |     Optional per-dimension warp specs (see [`WarpKriging`](WarpKriging)); submodels are then `WarpKriging` sharing a common warped prior $\sigma^2 k(\Phi(x), \Phi(x'))$, with $(\theta, \text{warp})$ estimated by a single reference fit on a global subsample. Not compatible with `objective="LLVecchia(m)"`.
+`warping`     |     Optional per-dimension warp specs (see [`WarpKriging`](WarpKriging)); submodels are then `WarpKriging` sharing a common warped prior $\sigma^2 k(\Phi(x), \Phi(x'))$, with $(\theta, \text{warp})$ estimated by a single reference fit on a global subsample. Not compatible with an approximate `method`.
+`method`     |     `"exact"` (default, per-group fits), or `"vecchia(m)"` / `"nystrom(k)"`: the common prior $(\theta, \sigma^2, \beta)$ is then estimated by **one global [Vecchia](vecchia.Kriging) ($O(n\,m^3)$) or [Nystrom](nystrom.Kriging) ($O(n\,k^2)$) fit** (cross-group information, one optimization instead of $p$; `objective = "LL"`, no warping) and every submodel is fitted in closed form on the seeded prior.
 
 
 ## Details
