@@ -27,7 +27,7 @@ Get the Maximised Log-Likelihood of a `WarpKriging` Model Object.
 * Julia
     ```julia
     # wk = WarpKriging(...)
-    ll = logLikelihood(wk)
+    ll = log_likelihood(wk)
     ```
 
 

@@ -27,7 +27,7 @@ given Vector $\boldsymbol{\theta}$ of Correlation Ranges
 * Julia
     ```julia
     # k = Kriging(...)
-    result = logLikelihoodFun(k, theta, return_grad=false, return_hess=false)
+    result = log_likelihood_fun(k, theta; return_grad=false)
     ```
 
 
@@ -37,7 +37,10 @@ Argument      |Description
 ------------- |----------------
 `theta`     |     A numeric vector of (positive) range parameters at which the profile log-likelihood will be evaluated.
 `return_grad`     |     Logical. Should the function return the gradient?
-`hess`     |     Logical. Should the function return Hessian?
+`bench`     |     Logical. Print the timings of the steps.
+
+
+The Hessian (never computed, an empty matrix in 1.x) was removed in 2.0: Python returns `(ll, grad)`, R has no `return_hess` argument, Julia returns `(ll=, grad=)`.
 
 
 ## Details

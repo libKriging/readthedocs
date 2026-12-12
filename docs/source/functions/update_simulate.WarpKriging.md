@@ -30,7 +30,7 @@ fit, plus the new input points and their values given as argument (known as 'upd
 * Julia
     ```julia
     # wk = WarpKriging(...)
-    # simulate(wk, nsim=1, seed=123, x, will_update=true)
+    # simulate(wk, 1, 123, x; will_update=true)
     update_simulate(wk, y_u, X_u)
     ```
 

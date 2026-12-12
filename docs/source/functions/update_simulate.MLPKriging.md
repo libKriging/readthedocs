@@ -10,7 +10,7 @@ Must have called `simulate(..., will_update = TRUE)` first.
 * Python
     ```python
     # mk = MLPKriging(...)
-    # mk.simulate(nsim = 1, seed = 123, x = x, will_update = True)
+    # mk.simulate(nsim = 1, seed = 123, X = x, will_update = True)
     mk.update_simulate(y_u, X_u)
     ```
 * R
@@ -28,7 +28,7 @@ Must have called `simulate(..., will_update = TRUE)` first.
 * Julia
     ```julia
     # mk = MLPKriging(...)
-    # simulate(mk, nsim=1, seed=123, x=x, will_update=true)
+    # simulate(mk, 1, 123, x; will_update=true)
     update_simulate(mk, y_u, X_u)
     ```
 

@@ -11,7 +11,7 @@ Simulate from a `Kriging` Model Object.
 * Python
     ```python
     # k = Kriging(...)
-    k.simulate(nsim = 1, seed = 123, x = x, will_update = False)
+    k.simulate(nsim = 1, seed = 123, X = x, will_update = False)
     ```
 * R
     ```r
@@ -27,7 +27,7 @@ Simulate from a `Kriging` Model Object.
 * Julia
     ```julia
     # k = Kriging(...)
-    s = simulate(k, nsim=1, seed=123, x=x, will_update=false)
+    s = simulate(k, 1, 123, x; will_update=false)
     ```
 
 ## Arguments
@@ -37,7 +37,9 @@ Argument      |Description
 `nsim`     |     Number of simulations to perform.
 `seed`     |     Random seed used.
 `x`     |     Points in model input space where to simulate.
-`will_update`     |     Set to `TRUE` if you plan to call `update_simulate(...)` afterwards.
+`will_update`     |     Set to `TRUE` if you plan to call `update_simulate(...)` afterwards (method `"exact"` only).
+`with_noise`     |     For a nugget model, `TRUE` (default) / `FALSE`: with / without the nugget; otherwise a vector (or scalar) of observation-noise **variances** at `x`, or `NULL`.
+`method`     |     `"exact"` (default), `"vecchia"` / `"vecchia(m)"` or `"nystrom"` (see [`predict`](predict.Kriging)).
 
 ## Details
 

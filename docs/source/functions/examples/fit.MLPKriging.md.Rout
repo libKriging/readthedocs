@@ -1,28 +1,34 @@
 before refit
 * MLPKriging
 * data: 10x[0.05,0.95] -> 10x[0.163421,0.976851]
-* trend constant (est.): -745.4
-* variance (est.): 3.13668e+08
+* trend constant (est.): 0.421785
+* variance (est.): 0.350881
 * covariance:
   * kernel: gauss
-  * range (est.): 2.88992
+  * range (est.): 0.942071
   * warpings:
-      joint: "mlp_joint(4,1,tanh)"  →  MLPJoint(1 -> 4 -> 1, 13 params)
+      joint: "mlp_joint(4,1,tanh)"  →  MLPJoint(1 -> 4 -> 1, 13 params, ranges=[   0.0500
+;    0.9500
+])
   * total warp params: 13
+  * predictive variance: sigma2 x 119.559 (5-fold calibration)
   * fit:
     * objective: LL
-    * optim: BFGS+Adam
+    * optim: BFGS4
 after refit
 * MLPKriging
 * data: 10x[0.05,0.95] -> 10x[0.163421,0.976851]
-* trend constant (est.): -745.4
-* variance (est.): 3.13668e+08
+* trend constant (est.): 0.417265
+* variance (est.): 0.35181
 * covariance:
   * kernel: gauss
-  * range (est.): 2.88992
+  * range (est.): 0.987505
   * warpings:
-      joint: "mlp_joint(4,1,tanh)"  →  MLPJoint(1 -> 4 -> 1, 13 params)
+      joint: "mlp_joint(4,1,tanh)"  →  MLPJoint(1 -> 4 -> 1, 13 params, ranges=[   0.0500
+;    0.9500
+])
   * total warp params: 13
+  * predictive variance: sigma2 x 1.26573e+10 (5-fold calibration)
   * fit:
     * objective: LL
-    * optim: BFGS+Adam
+    * optim: BFGS4

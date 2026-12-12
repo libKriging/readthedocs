@@ -20,7 +20,7 @@ Predict the mean (and optionally standard deviation / covariance) from an `MLPKr
 * Julia
     ```julia
     # mk = MLPKriging(...)
-    p = predict(mk, x, return_stdev=true, return_cov=false, return_deriv=false)
+    p = predict(mk, x; return_stdev=true, return_cov=false, return_deriv=false)
     println(p.mean)
     println(p.stdev)
     ```

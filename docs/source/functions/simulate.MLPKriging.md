@@ -9,7 +9,7 @@ Simulate paths from an `MLPKriging` model.
 * Python
     ```python
     # mk = MLPKriging(...)
-    mk.simulate(nsim = 1, seed = 123, x = x, will_update = False)
+    mk.simulate(nsim = 1, seed = 123, X = x, will_update = False)
     ```
 * R
     ```r
@@ -24,7 +24,7 @@ Simulate paths from an `MLPKriging` model.
 * Julia
     ```julia
     # mk = MLPKriging(...)
-    s = simulate(mk, nsim=1, seed=123, x=x, will_update=false)
+    s = simulate(mk, 1, 123, x; will_update=false)
     ```
 
 ## Arguments

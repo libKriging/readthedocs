@@ -26,7 +26,7 @@ Get the Maximized Log-Marginal Posterior Density of a ` Kriging`  Model
 * Julia
     ```julia
     # k = Kriging(...)
-    lmp = logMargPost(k)
+    lmp = log_marg_post(k)
     ```
 
 ## Details

@@ -28,7 +28,7 @@ Compute the Leave-One-Out (LOO) Sum of Squares of Errors
 * Julia
     ```julia
     # k = Kriging(...)
-    result = leaveOneOutFun(k, theta, return_grad=false)
+    result = leave_one_out_fun(k, theta; return_grad=false)
     ```
 
 

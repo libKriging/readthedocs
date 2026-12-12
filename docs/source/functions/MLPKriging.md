@@ -34,8 +34,8 @@ Just build the model:
     ```
 * Julia
     ```julia
-    mk = MLPKriging(hidden_dims=[32, 16], d_out=2, kernel="gauss")
-    # later, call fit(mk, y, X, ...)
+    mk = MLPKriging([32, 16], 2; kernel="gauss")
+    # later, call fit!(mk, y, X; ...)
     ```
 
 or build and fit at the same time:
@@ -43,25 +43,25 @@ or build and fit at the same time:
     ```python
     mk = MLPKriging(y, X, hidden_dims=[32, 16], d_out=2, activation="selu",
                     kernel="gauss", regmodel="constant", normalize=False,
-                    optim="BFGS+Adam", objective="LL", parameters=None)
+                    optim="BFGS4", objective="LL", parameters={})
     ```
 * R
     ```r
     mk <- MLPKriging(y, X, hidden_dims = c(32L, 16L), d_out = 2L, activation = "selu",
                      kernel = "gauss", regmodel = "constant", normalize = FALSE,
-                     optim = "BFGS+Adam", objective = "LL", parameters = NULL)
+                     optim = "BFGS4", objective = "LL", parameters = NULL)
     ```
 * Matlab/Octave
     ```octave
     mk = MLPKriging(y, X, hidden_dims = [32, 16], d_out = 2, activation = "selu", ...
                     kernel = "gauss", regmodel = "constant", normalize = false, ...
-                    optim = "BFGS+Adam", objective = "LL", parameters = [])
+                    optim = "BFGS4", objective = "LL", parameters = [])
     ```
 * Julia
     ```julia
-    mk = MLPKriging(y, X, hidden_dims=[32, 16], d_out=2, activation="selu",
+    mk = MLPKriging(y, X, [32, 16], 2; activation="selu",
                     kernel="gauss", regmodel="constant", normalize=false,
-                    optim="BFGS+Adam", objective="LL", parameters=nothing)
+                    optim="BFGS4", objective="LL", parameters=nothing)
     ```
 
 ## Arguments
@@ -76,9 +76,10 @@ Argument      |Description
 `kernel`      | Base covariance kernel in feature space: `"gauss"`, `"exp"`, `"matern3_2"`, `"matern5_2"`. Default `"gauss"`.
 `regmodel`    | Universal Kriging linear trend in feature space: `"constant"`, `"linear"`, `"quadratic"`. Default `"constant"`.
 `normalize`   | Logical. If `TRUE` both `X` and `y` are normalised to $[0, 1]$ before fitting. Default `FALSE`.
-`optim`       | Optimiser. `"BFGS+Adam"` (default) runs a bi-level loop: Adam updates MLP weights while L-BFGS updates $\log\theta$. `"BFGS"` runs a joint L-BFGS-B. `"none"` keeps `parameters` unchanged.
+`optim`       | Optimiser: `"BFGS4"` (default: 4 joint L-BFGS-B starts on the MLP weights and $\log\theta$, run in parallel, the best kept), `"BFGSk"` for `k` starts (`"BFGS10"` for a harder fit), `"BFGS"` (a single start), `"BFGS+Adam"` (bi-level: Adam on the MLP weights, L-BFGS-B on $\log\theta$) or `"none"` (keep `parameters` unchanged). The default was `"BFGS+Adam"` up to 1.2.
 `objective`   | Objective function. Currently `"LL"` (Log-Likelihood).
-`parameters`  | Optional named list / dict for tuning: `"max_iter_adam"` (default `"300"`), `"adam_lr"` (default `"0.001"`), `"max_iter_bfgs"` (default `"50"`).
+`parameters`  | Optional named list / dict of tuning parameters: `"max_iter_bfgs"`, and for `"BFGS+Adam"` `"max_iter_adam"`, `"adam_lr"`; `"calibration_folds"` (default `"5"`, `"0"` disables) sets the K-fold calibration of the predictive variance.
+`method`      | Covariance method: only `"exact"` is implemented for `MLPKriging`.
 
 ## Details
 
@@ -86,9 +87,14 @@ The MLP feature extractor $\Phi : \mathbb{R}^d \to \mathbb{R}^{d_{\text{out}}}$ 
 weights across all inputs (cross-variable interactions). This contrasts with
 `WarpKriging`, where each input is mapped independently.
 
-The default `"BFGS+Adam"` optimiser alternates between:
+The default `"BFGS4"` optimiser runs 4 joint L-BFGS-B starts on the MLP
+weights and $\log\theta$ (exact gradients) in parallel and keeps the best.
+`"BFGS+Adam"` alternates instead between:
 * **Adam** outer loop — updates MLP weights with gradient descent.
 * **L-BFGS-B** inner loop — optimises $\log\theta$ with exact gradients.
+
+After the fit, the predictive variance is calibrated by K-fold
+cross-validation (`calibration_folds`, default 5).
 
 $\hat\sigma^2$ and $\hat\beta$ are concentrated out analytically at every step.
 

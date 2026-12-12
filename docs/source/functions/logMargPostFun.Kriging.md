@@ -26,7 +26,7 @@ Vector $\boldsymbol{\theta}$ of Correlation Ranges
 * Julia
     ```julia
     # k = Kriging(...)
-    result = logMargPostFun(k, theta, return_grad=false)
+    result = log_marg_post_fun(k, theta; return_grad=false)
     ```
 
 

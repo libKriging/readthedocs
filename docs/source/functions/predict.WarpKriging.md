@@ -28,7 +28,7 @@ in the warped feature space $\Phi(\mathbf{x})$.
 * Julia
     ```julia
     # wk = WarpKriging(...)
-    p = predict(wk, x, return_stdev=true, return_cov=false, return_deriv=false)
+    p = predict(wk, x; return_stdev=true, return_cov=false, return_deriv=false)
     println(p.mean)
     println(p.stdev)
     ```

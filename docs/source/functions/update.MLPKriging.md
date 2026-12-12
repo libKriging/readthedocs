@@ -24,7 +24,7 @@ Update an `MLPKriging` model with new observations (permanently added to the dat
 * Julia
     ```julia
     # mk = MLPKriging(...)
-    update(mk, y_u, X_u, refit=true)
+    update!(mk, y_u, X_u; refit=true)
     ```
 
 ## Arguments

@@ -9,18 +9,18 @@ Evaluate the log-likelihood of an `MLPKriging` model at a given range parameter 
 * Python
     ```python
     # mk = MLPKriging(...)
-    mk.logLikelihoodFun(theta, return_grad = False, return_hess = False)
+    mk.logLikelihoodFun(theta, return_grad = False)
     ```
 * R
     ```r
     # mk <- MLPKriging(...)
-    mk$logLikelihoodFun(theta, return_grad = FALSE, return_hess = FALSE)
+    mk$logLikelihoodFun(theta, return_grad = FALSE)
     ```
 
 * Julia
     ```julia
     # mk = MLPKriging(...)
-    result = logLikelihoodFun(mk, theta, return_grad=false, return_hess=false)
+    result = log_likelihood_fun(mk, theta; return_grad=false)
     ```
 
 ## Arguments
@@ -29,11 +29,12 @@ Argument       |Description
 -------------- |----------------
 `theta`        | Numeric vector of correlation range parameters.
 `return_grad`  | Logical. If `TRUE` also return the gradient. Default `FALSE`.
-`return_hess`  | Logical. If `TRUE` also return the Hessian. Default `FALSE`.
+
+The Hessian was removed in 2.0: Python returns `(ll, grad)`, Julia `(ll=, grad=)`.
 
 ## Value
 
-A list with `logLikelihood` (scalar) and optionally `logLikelihoodGrad` and `logLikelihoodHess`.
+A list with `logLikelihood` (scalar) and optionally `logLikelihoodGrad`.
 
 ## Examples
 
