@@ -21,7 +21,7 @@ given Vector $\boldsymbol{\theta}$ of Correlation Ranges
 * Matlab/Octave
     ```octave
     % k = Kriging(...)
-    k.logLikelihoodFun(theta)
+    [ll, grad] = k.logLikelihoodFun(theta, true)   % (theta, return_grad, bench)
     ```
 
 * Julia
@@ -35,7 +35,7 @@ given Vector $\boldsymbol{\theta}$ of Correlation Ranges
 
 Argument      |Description
 ------------- |----------------
-`theta`     |     A numeric vector of (positive) range parameters at which the profile log-likelihood will be evaluated.
+`theta`     |     A numeric vector of (positive) range parameters at which the profile log-likelihood will be evaluated. For a noise model, either $\boldsymbol{\theta}$ alone ($d$ values: the fitted nugget share $\alpha = \sigma^2/(\sigma^2+\tau^2)$ or heterogeneous $\sigma^2$ is used) or $(\boldsymbol{\theta}, \alpha)$ / $(\boldsymbol{\theta}, \sigma^2)$ ($d+1$ values, gradient of size $d+1$). R: a matrix evaluates one point per row (rlibkriging up to 1.99-5 recycled a length-$d$ vector into $d+1$ columns on a noise model, a wrong value).
 `return_grad`     |     Logical. Should the function return the gradient?
 `bench`     |     Logical. Print the timings of the steps.
 

@@ -29,8 +29,7 @@ Just build the model:
     ```
 * Matlab/Octave
     ```octave
-    mk = MLPKriging(hidden_dims = [32, 16], d_out = 2, kernel = "gauss");
-    % later, call mk.fit(y, X, ...)
+    % no unfitted constructor in Octave / MATLAB: pass y and X (see below)
     ```
 * Julia
     ```julia
@@ -53,9 +52,8 @@ or build and fit at the same time:
     ```
 * Matlab/Octave
     ```octave
-    mk = MLPKriging(y, X, hidden_dims = [32, 16], d_out = 2, activation = "selu", ...
-                    kernel = "gauss", regmodel = "constant", normalize = false, ...
-                    optim = "BFGS4", objective = "LL", parameters = [])
+    % MLPKriging(y, X, hidden_dims, d_out, activation, kernel, regmodel, normalize, optim, objective, parameters, method)
+    mk = MLPKriging(y, X, [32, 16], 2, "selu", "gauss", "constant", false, "BFGS4", "LL", []);
     ```
 * Julia
     ```julia

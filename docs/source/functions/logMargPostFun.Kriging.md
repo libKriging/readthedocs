@@ -20,7 +20,7 @@ Vector $\boldsymbol{\theta}$ of Correlation Ranges
 * Matlab/Octave
     ```octave
     % k = Kriging(...)
-    k.logMargPostFun(theta, return_grad = false)
+    [lmp, grad] = k.logMargPostFun(theta, true)   % (theta, return_grad)
     ```
 
 * Julia
@@ -34,7 +34,7 @@ Vector $\boldsymbol{\theta}$ of Correlation Ranges
 
 Argument      |Description
 ------------- |----------------
-`theta`     |     Numeric vector of correlation range parameters at which the function is to be evaluated.
+`theta`     |     Numeric vector of correlation range parameters at which the function is to be evaluated. For a nugget model, either $\boldsymbol{\theta}$ alone ($d$ values: the fitted nugget share $\alpha$ is used) or $(\boldsymbol{\theta}, \alpha)$ ($d+1$ values); the gradient has $d+1$ entries in both cases. R: a matrix evaluates one point per row.
 `return_grad`     |     Logical. Should the function return the gradient (w.r.t `theta`)?
 
 

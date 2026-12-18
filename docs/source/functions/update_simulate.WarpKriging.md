@@ -24,8 +24,8 @@ fit, plus the new input points and their values given as argument (known as 'upd
 * Matlab/Octave
     ```octave
     % wk = WarpKriging(...)
-    % wk.simulate(nsim = 1, seed = 123, x, will_update = true)
-    wk.update_simulate(y_u, X_u)
+    % s = wk.simulate(int32(1), int32(123), x, true)   % will_update = true
+    s_u = wk.update_simulate(y_u, X_u)   % (y_u, X_u [, noise_u])
     ```
 * Julia
     ```julia

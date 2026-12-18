@@ -23,7 +23,7 @@ model at an arbitrary value of the GP range parameters $\theta$
 * Matlab/Octave
     ```octave
     % wk = WarpKriging(...)
-    wk.logLikelihoodFun(theta, return_grad = true)
+    [ll, grad] = wk.logLikelihoodFun(theta, true)   % (theta, return_grad)
     ```
 
 * Julia

@@ -7,7 +7,8 @@ libKriging v2.0.0 is available through the language-specific bindings below.
 **Upgrading from 1.x?** Version 2.0 changes defaults (e.g. `optim="BFGS4"` for
 `Kriging` and `MLPKriging`), fitted results and some APIs (`method=` instead of
 the `LLVecchia` / `LLNystrom` objectives, no Hessian in `logLikelihoodFun`, thread
-settings in `Parallel`, ...): see the
+settings in `Parallel`, `with_noise` in variances, `simulate` of a nugget model
+including the nugget, ...): see the
 [migration guide](https://github.com/libKriging/libKriging/blob/master/docs/Migration-2.0.md)
 and the *Breaking changes* of the
 [CHANGELOG](https://github.com/libKriging/libKriging/blob/master/CHANGELOG.md).

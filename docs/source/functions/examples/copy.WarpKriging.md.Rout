@@ -1,25 +1,25 @@
 * WarpKriging
 * data: 10x[0.05,0.95] -> 10x[0.163421,0.976851]
-* trend constant (est.): 0.44803
-* variance (est.): 0.197807
+* trend constant (est.): 0.448024
+* variance (est.): 0.197748
 * covariance:
   * kernel: gauss
-  * range (est.): 0.200146
+  * range (est.): 0.200132
   * warpings:
-      x0: "kumaraswamy"  →  Kumaraswamy(a=0.843883, b=0.895345, range=[0.05,0.95])
+      x0: "kumaraswamy"  →  Kumaraswamy(a=0.843822, b=0.895282, range=[0.05,0.95])
   * total warp params: 2
   * fit:
     * objective: LL
     * optim: BFGS
 * WarpKriging
 * data: 10x[0.05,0.95] -> 10x[0.163421,0.976851]
-* trend constant: 0.44803
-* variance: 0.197807
+* trend constant: 0.448024
+* variance: 0.197748
 * covariance:
   * kernel: gauss
-  * range: 0.200146
+  * range: 0.200132
   * warpings:
-      x0: "kumaraswamy"  →  Kumaraswamy(a=0.843883, b=0.895345, range=[0.05,0.95])
+      x0: "kumaraswamy"  →  Kumaraswamy(a=0.843822, b=0.895282, range=[0.05,0.95])
   * total warp params: 2
   * fit:
     * objective: 
