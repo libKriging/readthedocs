@@ -21,7 +21,7 @@ Predict from a `Kriging` Model Object
 * Matlab/Octave
     ```octave
     % k = Kriging(...)
-    k.predict(x, return_stdev = true, return_cov = false, return_deriv = false)
+    [mean, stdev] = k.predict(x, true, false, false)   % (x, return_stdev, return_cov, return_deriv [, method])
     ```
 
 * Julia

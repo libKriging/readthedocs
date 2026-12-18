@@ -83,3 +83,21 @@ par(mfrow = c(1, 1))
 as.list(k1)$nugget
 as.list(k1)$sigma2
 ```
+
+## Predicting and simulating the noisy response
+
+`predict` and `simulate` of a nugget model describe a **new noisy observation**:
+the predictive standard deviation includes the nugget ($\sigma^2 + \tau^2$ far
+from the data), and at an observed location the prediction returns that
+observation. `simulate` draws the noisy response by default (with every
+`method`, in Python, R, Julia and C++ since 2.0); pass `with_noise = FALSE`
+for paths of the latent process:
+
+```r
+s_y <- k1$simulate(nsim = 1000, seed = 1, x = x)                      # noisy response (default)
+s_f <- k1$simulate(nsim = 1000, seed = 1, x = x, with_noise = FALSE)  # latent process
+mean(apply(s_y, 1, var) - apply(s_f, 1, var))  # ~ k1$nugget(), up to Monte Carlo error
+```
+
+Python: `with_noise=False`; Julia: `with_nugget=false`; Octave / MATLAB: the
+4th argument, `k.simulate(int32(100), int32(1), x, false, false)`, has no default.

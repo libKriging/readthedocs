@@ -20,9 +20,9 @@ Fit an `MLPKriging` model to observations, jointly optimising MLP weights and GP
     ```
 * Matlab/Octave
     ```octave
-    % mk = MLPKriging(hidden_dims = [...], kernel = ...)
-    mk.fit(y, X, regmodel = "constant", normalize = false, ...
-           optim = "BFGS4", objective = "LL", parameters = [])
+    % mk = MLPKriging(y, X, ...)
+    % fit(y, X, regmodel, normalize, optim, objective, parameters, method)
+    mk.fit(y, X, "constant", false, "BFGS4", "LL", [])
     ```
 * Julia
     ```julia

@@ -24,7 +24,7 @@ Save/Load a `Kriging` Model
     ```octave
     % k = Kriging(...)
     k.save("k.json")
-    k2 = load("k.json")
+    k2 = load_kriging("k.json")   % or Kriging.load("k.json"); Octave's own load() reads MAT files
     ```
 
 * Julia
@@ -44,6 +44,8 @@ Argument    |Description
 ## Details
 
 `save()` serialises the fitted model to JSON, and `load()` reconstructs a compatible `Kriging` object from that file. This is useful for checkpointing fitted models or exchanging them across wrapper sessions.
+
+The JSON file is the same for every binding: a model saved in one language loads in another. `load(file)` detects the class (`Kriging`, `WarpKriging`, `MLPKriging` or `NestedKriging`); to load a given class: Python `Kriging.load(file)` (or `pylibkriging.load(file)`), R `load.Kriging(file)`, Octave / MATLAB `Kriging.load(file)` (or `load_kriging(file)`), Julia `load_kriging(file)` (or `load(file)`). `class_saved(file)` returns the class stored in a file (R, Octave / MATLAB; exported in R since libKriging 2.0.0-rc6 (#549), as `load.WarpKriging` / `load.MLPKriging` / `load.NestedKriging`).
 
 ## Value
 
