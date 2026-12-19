@@ -22,7 +22,7 @@ Compute the Leave-One-Out (LOO) Sum of Squares of Errors
 * Matlab/Octave
     ```octave
     % k = Kriging(...)
-    k.leaveOneOutFun(theta, return_grad = false)
+    [loo, grad] = k.leaveOneOutFun(theta, true)   % (theta, return_grad)
     ```
 
 * Julia

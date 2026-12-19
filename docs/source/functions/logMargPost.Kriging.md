@@ -20,7 +20,7 @@ Get the Maximized Log-Marginal Posterior Density of a ` Kriging`  Model
 * Matlab/Octave
     ```octave
     % k = Kriging(...)
-    k.logMargPost()
+    lmp = k.logMargPost()
     ```
 
 * Julia
