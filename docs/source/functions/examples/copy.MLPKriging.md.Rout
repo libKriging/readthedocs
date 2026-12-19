@@ -16,17 +16,17 @@
     * optim: BFGS4
 * MLPKriging
 * data: 10x[0.05,0.95] -> 10x[0.163421,0.976851]
-* trend constant (est.): 0.427411
-* variance (est.): 0.340662
+* trend constant (est.): 0.413263
+* variance (est.): 0.374652
 * covariance:
   * kernel: gauss
-  * range (est.): 0.0947663
+  * range (est.): 0.177684
   * warpings:
       joint: "mlp_joint(4,1,tanh)"  →  MLPJoint(1 -> 4 -> 1, 13 params, ranges=[   0.0500
 ;    0.9500
 ])
   * total warp params: 13
-  * predictive variance: sigma2 x 849815 (5-fold calibration)
+  * predictive variance: sigma2 x 3.6203e+06 (5-fold calibration)
   * fit:
     * objective: LL
     * optim: BFGS4

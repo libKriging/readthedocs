@@ -6,9 +6,24 @@ The Kumaraswamy CDF maps $[0,1] \to [0,1]$:
 
 $$w(x; a, b) = 1 - (1 - x^a)^b, \quad a,b > 0.$$
 
-It generalises the Beta CDF with a closed-form inverse, making it ideal for
-inputs bounded in $[0,1]$. Shape is S-curve, left-skewed or right-skewed
-depending on $(a,b)$.
+It generalises the Beta CDF with a closed-form inverse. The input is first
+mapped affinely from its training range onto $[0,1]$, where the CDF applies.
+Shape is S-curve, left-skewed or right-skewed depending on $(a,b)$; the fit
+bounds $a, b$ to $[1/3, 3]$.
+
+### Beyond the training range
+
+Outside the training range ($x < 0$ or $x > 1$ after the affine map) the warp
+extends linearly with slope 1, the mean slope of the CDF on $[0,1]$:
+
+$$w(x) = w(0) + x \quad (x < 0), \qquad w(x) = w(1) + (x - 1) \quad (x > 1).$$
+
+The extension does not depend on $a, b$. Inputs beyond the range stay distinct,
+so predictions there differ from the one at the bound and `update(refit = FALSE)`
+accepts new points beyond the range. Up to 2.0.0-rc5 they were clamped onto the
+bound: two such points coincided in the warped space (singular covariance,
+`sigma2` ~ 1e12 after an update), and a prediction beyond the range was the one at
+the bound (stdev ~ 0 at a training point).
 
 ## Specification
 
@@ -20,8 +35,8 @@ warp_kumaraswamy()   # returns "kumaraswamy"
 
 | Symbol | Role | Range |
 |--------|------|-------|
-| $a$ | first shape | $>0$ |
-| $b$ | second shape | $>0$ |
+| $a$ | first shape | $[1/3, 3]$ in the fit |
+| $b$ | second shape | $[1/3, 3]$ in the fit |
 
 ## Warping shape
 

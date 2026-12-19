@@ -12,7 +12,21 @@ w(x;\lambda) =
 \end{cases}
 $$
 
-Suitable for positive-valued inputs with skewed distributions.
+Suitable for positive-valued inputs with skewed distributions. The input is
+mapped affinely from its training range onto $[0,1]$ and clamped below to a
+positive floor $f = 10^{-10}$; above the range the transform is used as is.
+
+### Below the training range
+
+Below the training range ($x < 0$ after the affine map) the warp extends
+linearly from its value at the floor, with its mean slope on $[f, 1]$
+($w(1) = 0$ for every $\lambda$):
+
+$$w(x) = w(f)\,\Bigl(1 - \frac{x}{1 - f}\Bigr), \qquad x < 0.$$
+
+Inputs below the range stay distinct (up to 2.0.0-rc5 they landed on $w(f)$:
+two such points coincided, which made the covariance singular after
+`update(refit = FALSE)`, and a prediction there was the one at the bound).
 
 ## Specification
 

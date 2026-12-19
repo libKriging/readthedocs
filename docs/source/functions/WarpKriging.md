@@ -69,7 +69,7 @@ or, build and fit at the same time:
     ```octave
     % WarpKriging(y, X, warping, kernel, regmodel, normalize, optim, objective, parameters, noise, method)
     wk = WarpKriging(y, X, {"kumaraswamy", "kumaraswamy"}, "matern5_2", "constant", false, "BFGS", "LL");
-    % known noise variances: 10th argument noise (a vector; leave it out otherwise, [] is refused)
+    % known noise variances: 10th argument noise (a vector; [] or leaving it out means no noise)
     ```
 
 * Julia
@@ -103,7 +103,7 @@ Argument      |Description
 `optim`     |     Optimisation method: `"BFGS"` (default; joint L-BFGS-B on the warp parameters and $\theta$), `"BFGSk"` for `k` starts (e.g. `"BFGS10"`), `"BFGS+Adam"` (bi-level: Adam on the warp parameters, L-BFGS-B on $\theta$) or `"none"` (keep `parameters` as-is). The default was `"BFGS+Adam"` up to 1.2. With an `mlp_joint` warping, pass `optim = "BFGS4"` or use [`MLPKriging`](MLPKriging), whose default it is.
 `objective`     |     Character giving the objective function to optimise. Currently `"LL"` (Log-Likelihood).
 `parameters`     |     Initial values and options for the optimiser. Named list / dict with optional entries `"sigma2"`, `"theta"`, `"max_iter_bfgs"`, `"max_iter_adam"`, `"adam_lr"`, `"calibration_folds"` (K-fold calibration of the predictive variance of an `mlp_joint` warping, default 5, 0 disables).
-`noise`     |     Either a numeric vector of per-observation noise variances, `"nugget"` to estimate a homogeneous nugget, or `NULL` (default) for noise-free interpolation.
+`noise`     |     Either a numeric vector of per-observation noise variances, `"nugget"` to estimate a homogeneous nugget, or `NULL` (default) for noise-free interpolation. An empty vector (`numeric(0)`, `[]`, an empty array) also means no noise; up to 2.0.0-rc5 it raised "parameters.noise has 0 elements but y has n".
 `method`     |     Covariance method: only `"exact"` is implemented for `WarpKriging`.
 
 

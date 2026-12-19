@@ -35,7 +35,9 @@ None     | `copy()` duplicates the current model object without additional argum
 
 ## Details
 
-The copied model keeps the fitted warping specification, latent encoded state, and GP hyper-parameters, but becomes independent from the original object.
+The copied model keeps the fitted warping specification and parameters, the latent encoded state, the GP hyper-parameters and the settings (`optim()`, `objective()`, `method()`), and becomes independent from the original object. An unfitted model is copied as unfitted.
+
+Up to 2.0.0-rc5, the copy reset `optim()` / `objective()` / `method()` and marked an unfitted model as fitted (Python, R, Octave/MATLAB).
 
 ## Value
 

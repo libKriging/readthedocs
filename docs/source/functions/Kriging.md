@@ -51,7 +51,7 @@ or build and fit at the same time:
 * Matlab/Octave
     ```octave
     % Kriging(y, X, kernel, regmodel, normalize, optim, objective, parameters, noise_model, noise, method)
-    % positional arguments; [] for an unused parameters / noise
+    % positional arguments; [] for any argument left at its default
     k = Kriging(y, X, "matern3_2", "constant", false, "BFGS4", "LL", [], "none", [], "exact");
     ```
 * Julia
