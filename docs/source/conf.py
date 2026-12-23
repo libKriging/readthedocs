@@ -34,6 +34,13 @@ templates_path = ['_templates']
 
 html_theme = 'sphinx_rtd_theme'
 
+# Logo and favicon: copies from https://github.com/libKriging/.github/tree/main/logo
+# (version for a dark background, on the navy of the logo)
+# logo.svg has a width and a height in addition: the theme shows it with a null size otherwise
+html_logo = 'img/logo.svg'
+html_favicon = 'img/favicon.png'
+html_theme_options = {'logo_only': True, 'style_nav_header_background': '#16325c'}
+
 bibtex_bibfiles = ['libKriging.bib']
 
 # -- Options for EPUB output
