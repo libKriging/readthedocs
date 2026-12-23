@@ -1,0 +1,5 @@
+/* Version number under the logo: 30 % white in the theme, hardly readable on the navy background */
+.wy-side-nav-search > div.version,
+.wy-side-nav-search > div.switch-menus > div.version-switch {
+  color: rgba(255, 255, 255, 0.85);
+}
