@@ -39,6 +39,8 @@ html_theme = 'sphinx_rtd_theme'
 # logo.svg has a width and a height in addition: the theme shows it with a null size otherwise
 html_logo = 'img/logo.svg'
 html_favicon = 'img/favicon.png'
+html_static_path = ['_static']
+html_css_files = ['custom.css']
 html_theme_options = {'logo_only': True, 'style_nav_header_background': '#16325c'}
 
 bibtex_bibfiles = ['libKriging.bib']
