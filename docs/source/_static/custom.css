@@ -3,3 +3,23 @@
 .wy-side-nav-search > div.switch-menus > div.version-switch {
   color: rgba(255, 255, 255, 0.85);
 }
+
+/* Home page: gallery and slides side by side, stacked on a narrow screen */
+.rst-content .home-cards {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 24px;
+  margin-bottom: 24px;
+}
+.rst-content .home-cards figure,
+.rst-content .home-cards div.figure {
+  flex: 1 1 300px;
+  margin: 0;
+}
+.rst-content .home-cards img {
+  width: 100%;
+  height: 180px;
+  object-fit: cover;
+  object-position: top left;
+  border: 1px solid #ccc;
+}
