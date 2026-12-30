@@ -25,8 +25,8 @@ Just build the model:
     ```
 * Matlab/Octave
     ```octave
-    k = Kriging(kernel = "matern3_2");
-    % later: k.fit(y, X, ..., noise = [])
+    k = Kriging("matern3_2");   % unfitted model; optional 2nd argument: noise_model ("none", "nugget", "heterogeneous")
+    % later: k.fit(y, X, "constant", false, "BFGS4", "LL", [], "exact")
     ```
 * Julia
     ```julia
@@ -50,9 +50,9 @@ or build and fit at the same time:
     ```
 * Matlab/Octave
     ```octave
-    k = Kriging(y, X, kernel = "matern3_2", regmodel = "constant", ...
-                normalize = false, optim = "BFGS4", objective = "LL", ...
-                parameters = [], noise = [], method = "exact")
+    % Kriging(y, X, kernel, regmodel, normalize, optim, objective, parameters, noise_model, noise, method)
+    % positional arguments; [] for any argument left at its default
+    k = Kriging(y, X, "matern3_2", "constant", false, "BFGS4", "LL", [], "none", [], "exact");
     ```
 * Julia
     ```julia

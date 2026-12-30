@@ -19,7 +19,7 @@ Simulate paths from an `MLPKriging` model.
 * Matlab/Octave
     ```octave
     % mk = MLPKriging(...)
-    mk.simulate(nsim = 1, seed = 123, x = x, will_update = false)
+    s = mk.simulate(int32(1), int32(123), x, false)   % (nsim, seed, x [, will_update [, with_noise]])
     ```
 * Julia
     ```julia
@@ -35,6 +35,7 @@ Argument      |Description
 `seed`        | Random seed. Default `123`.
 `x`           | Numeric matrix of simulation points ($m \times d$).
 `will_update` | Logical. Set to `TRUE` if `update_simulate` will be called afterwards. Default `FALSE`.
+`with_noise`  |     Optional observation-noise **variances** at `x` (a scalar or one per row of `x`), added to the latent paths as independent $\mathcal{N}(0, \texttt{with\_noise})$ draws; `NULL` / omitted: the latent process. New in 2.0. Octave / MATLAB: 5th positional argument, after `will_update`.
 
 ## Details
 

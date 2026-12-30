@@ -22,8 +22,8 @@ Must have called `simulate(..., will_update = TRUE)` first.
 * Matlab/Octave
     ```octave
     % mk = MLPKriging(...)
-    % mk.simulate(nsim = 1, seed = 123, x = x, will_update = true)
-    mk.update_simulate(y_u, X_u)
+    % s = mk.simulate(int32(1), int32(123), x, true)   % will_update = true
+    s_u = mk.update_simulate(y_u, X_u)
     ```
 * Julia
     ```julia

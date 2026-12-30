@@ -21,7 +21,8 @@ Simulate from a `Kriging` Model Object.
 * Matlab/Octave
     ```octave
     % k = Kriging(...)
-    k.simulate(nsim = 1, seed = 123, x = x, will_update = false)
+    s = k.simulate(int32(1), int32(123), x, false)          % noise-free: (nsim, seed, x, will_update [, method])
+    s = k.simulate(int32(1), int32(123), x, true, false)    % noise model: (nsim, seed, x, with_nugget | with_noise, will_update [, method])
     ```
 
 * Julia
@@ -38,14 +39,18 @@ Argument      |Description
 `seed`     |     Random seed used.
 `x`     |     Points in model input space where to simulate.
 `will_update`     |     Set to `TRUE` if you plan to call `update_simulate(...)` afterwards (method `"exact"` only).
-`with_noise`     |     For a nugget model, `TRUE` (default) / `FALSE`: with / without the nugget; otherwise a vector (or scalar) of observation-noise **variances** at `x`, or `NULL`.
-`method`     |     `"exact"` (default), `"vecchia"` / `"vecchia(m)"` or `"nystrom"` (see [`predict`](predict.Kriging)).
+`with_noise`     |     For a nugget model, `TRUE` (default) / `FALSE`: with / without the nugget; for a heterogeneous noise model, a vector (or scalar) of observation-noise **variances** at `x` (not standard deviations, as in 1.x), or `NULL` for the latent process. Julia: `with_nugget` (`Bool`) or `with_noise`. Octave / MATLAB: 4th positional argument of a noise model, no default.
+`method`     |     `"exact"` (default), `"vecchia"` / `"vecchia(m)"` or `"nystrom"` (see [`predict`](predict.Kriging)); `with_noise` works with all three.
 
 ## Details
 
-This method draws $n_{\texttt{sim}}$ conditional paths of the latent process at the new input points.
+This method draws $n_{\texttt{sim}}$ conditional paths at the new input points, following the fitted `noise` strategy:
 
-The exact simulation mode follows the fitted `noise` strategy: `noise = NULL` gives interpolation paths, `noise = "nugget"` uses the nugget model, and `noise = <variance vector>` uses the heteroskedastic model. Set `will_update = TRUE` to cache the simulation state for a later `update_simulate(...)` call.
+* `noise = NULL` (noise-free): paths of the process, interpolating the observations;
+* `noise = "nugget"`: by default **the noisy response** (process + nugget, variance $\sigma^2 + \tau^2$; at an observed location a path returns that observation), with every `method`; `with_noise = FALSE` gives the latent process. This default is the same in Python, R, Julia and C++ since 2.0 (Python 1.x and C++ up to 2.0.0-rc5 drew the latent process; `method = "nystrom"` too up to rc5); Octave / MATLAB take the choice as an explicit argument;
+* `noise = <variance vector>` (heteroskedastic): paths of the latent process, plus independent $\mathcal{N}(0, \texttt{with\_noise})$ draws when `with_noise` gives the noise variances at `x`.
+
+Set `will_update = TRUE` to cache the simulation state for a later `update_simulate(...)` call (method `"exact"` only).
 
 ## Value
 

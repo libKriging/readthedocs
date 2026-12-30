@@ -22,7 +22,7 @@ Save or restore a `WarpKriging` model through its JSON representation.
     ```octave
     % wk = WarpKriging(...)
     wk.save("wk.json")
-    wk2 = load("wk.json")
+    wk2 = load_kriging("wk.json")   % or WarpKriging.load("wk.json")
     ```
 * Julia
     ```julia
@@ -40,6 +40,8 @@ Argument    |Description
 ## Details
 
 `save()` serialises the fitted `WarpKriging` object, including its warping specification and fitted parameters. `load()` restores a compatible object from that JSON file.
+
+The JSON file is the same for every binding: a model saved in one language loads in another. `load(file)` detects the class (`Kriging`, `WarpKriging`, `MLPKriging` or `NestedKriging`); to load a given class: Python `WarpKriging.load(file)` (or `pylibkriging.load(file)`), R `load.WarpKriging(file)`, Octave / MATLAB `WarpKriging.load(file)` (or `load_kriging(file)`), Julia `load_warp_kriging(file)` (or `load(file)`). `class_saved(file)` returns the class stored in a file (R, Octave / MATLAB; exported in R since libKriging 2.0.0-rc6 (#549), as `load.WarpKriging` / `load.MLPKriging` / `load.NestedKriging`).
 
 ## Value
 

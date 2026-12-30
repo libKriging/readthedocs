@@ -7,7 +7,8 @@ libKriging v2.0.0 is available through the language-specific bindings below.
 **Upgrading from 1.x?** Version 2.0 changes defaults (e.g. `optim="BFGS4"` for
 `Kriging` and `MLPKriging`), fitted results and some APIs (`method=` instead of
 the `LLVecchia` / `LLNystrom` objectives, no Hessian in `logLikelihoodFun`, thread
-settings in `Parallel`, ...): see the
+settings in `Parallel`, `with_noise` in variances, `simulate` of a nugget model
+including the nugget, ...): see the
 [migration guide](https://github.com/libKriging/libKriging/blob/master/docs/Migration-2.0.md)
 and the *Breaking changes* of the
 [CHANGELOG](https://github.com/libKriging/libKriging/blob/master/CHANGELOG.md).
@@ -32,6 +33,9 @@ and the *Breaking changes* of the
   ```octave
   addpath("mLibKriging")
   ```
+  Pre-built packages: Octave on Linux x86-64, macOS ARM and Windows
+  (MinGW-64); Matlab on Linux x86-64 (built with R2024b, since 2.0.0-rc1). Matlab >= R2021 on macOS /
+  Windows is supported by the code but needs a build from source.
 * **Julia** ([JLibKriging.jl](https://github.com/libKriging/JLibKriging.jl))
   ```julia
   import Pkg
@@ -49,6 +53,8 @@ and the *Breaking changes* of the
   cmake --build build --config Release
   julia -e 'using Pkg; Pkg.develop(path="bindings/Julia/jlibkriging")'
   ```
+  The module is then `jlibkriging` (`using jlibkriging`), where the installed
+  package is `JLibKriging` (`using JLibKriging`); the functions are the same.
 
 For source builds, consult the main libKriging repository for compiler, BLAS, and
 platform-specific requirements.

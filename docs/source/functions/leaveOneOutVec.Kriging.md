@@ -21,7 +21,7 @@ Compute Leave-One-Out (LOO) errors vector for an object
 * Matlab/Octave
     ```octave
     % k = Kriging(...)
-    k.leaveOneOutVec(theta)
+    [yhat_mean, yhat_sd] = k.leaveOneOutVec(theta)   % (theta [, method])
     ```
 
 * Julia

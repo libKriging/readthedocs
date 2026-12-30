@@ -2,13 +2,25 @@
 
 ## Description
 
-A piecewise-linear monotone transform with $K$ free interior knots
-(Xiong et al. 2007):
+A piecewise-linear monotone transform (Xiong et al. 2007). The input is
+mapped affinely from its training range onto $[0,1]$, which $K$ fixed interior
+knots $0 = t_0 < t_1 < \dots < t_K < t_{K+1} = 1$ split into $K+1$ intervals.
+Each interval $k$ carries a positive slope $s_k = e^{r_k}$ ($r_k$ learned,
+$K+1$ parameters, initialised at $r_k = 0$: identity), and the warp is the
+running integral of the slopes:
 
-$$w(x) = \text{piecewise-linear interpolation through } (0,0),(t_1,s_1),\dots,(t_K,s_K),(1,1),$$
+$$w(x) = \sum_{j<k} s_j\,(t_{j+1} - t_j) + s_k\,(x - t_k), \qquad x \in [t_k, t_{k+1}).$$
 
-where the knot heights $s_i$ are optimised subject to the monotonicity
-constraint $0 < s_1 < \cdots < s_K < 1$.
+$w$ is continuous, piecewise-linear and strictly increasing.
+
+### Beyond the training range
+
+Outside the training range the first / last interval extends linearly with its
+slope: $w(x) = s_0\,x$ for $x < 0$, $w(x) = w(1) + s_K\,(x - 1)$ for $x > 1$.
+Inputs beyond the range stay distinct (up to 2.0.0-rc5 they were clamped onto
+the bound: two such points coincided, which made the covariance singular after
+`update(refit = FALSE)`, and a prediction beyond the range was the one at the
+bound).
 
 ## Specification
 
@@ -23,7 +35,7 @@ warp_knots(knot_positions = c(0.25, 0.5, 0.75))  # custom positions
 |--------|------|
 | $K$ | number of interior knots (`n_knots`) |
 | $t_1,\dots,t_K$ | knot positions (fixed, default equally-spaced) |
-| $s_1,\dots,s_K$ | knot heights (learned) |
+| $s_0,\dots,s_K$ | interval slopes $e^{r_k}$ (learned) |
 
 ## Warping shape
 
@@ -55,6 +67,9 @@ abline(0, 1, lty=3, col="grey70")
 legend("topleft", labs, col=cols, lwd=2)
 ```
 ![Knots warping shapes](img/knots-shape.png)
+
+(Shapes drawn through $(0,0)$ and $(1,1)$ for comparison; the fitted warp ends at
+$w(1) = \sum_k s_k\,(t_{k+1} - t_k)$, the kernel ranges absorbing the scale.)
 
 ## Regression example
 

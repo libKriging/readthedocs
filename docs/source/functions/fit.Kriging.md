@@ -34,15 +34,10 @@ Fit a `Kriging` Object using Given Observations
     ```
 * Matlab/Octave
     ```octave
-    % k = Kriging(kernel=...)
-    k.fit(y, X,
-          regmodel = "constant",
-          normalize = false,
-          optim = "BFGS4",
-          objective = "LL",
-          parameters = [],
-          noise = [],
-          method = "exact")
+    % k = Kriging("matern3_2")  (or Kriging(kernel, noise_model))
+    % fit(y, X, regmodel, normalize, optim, objective, parameters, method)
+    k.fit(y, X, "constant", false, "BFGS4", "LL", [], "exact")
+    % heterogeneous noise model: k.fit(y, noise, X, regmodel, normalize, optim, objective, parameters, method)
     ```
 
 * Julia

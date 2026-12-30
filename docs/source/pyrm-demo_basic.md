@@ -84,7 +84,7 @@ disp(k_m.summary());
 % you can also check logLikelihood using:
 % function llt = ll (tt) global k_m; llt=k_m.logLikelihoodFun(tt); endfunction; t=0:(1/99):1; plot(t,arrayfun(@ll,t))
 
-x = reshape(0:(1/99):1,101,1);
+x = reshape(0:(1/100):1,101,1);
 [p_mean, p_stdev] = k_m.predict(x, true, false);
 h = figure(1)
 
@@ -96,7 +96,7 @@ poly = fill([x; flip(x)], [(p_mean-2*p_stdev); flip(p_mean+2*p_stdev)],'b');
 set( poly, 'facealpha', 0.2);
 hold off;
 
-s = k_m.simulate(int32(10),int32(123), x);
+s = k_m.simulate(int32(10), int32(123), x, false);   % (nsim, seed, x, will_update)
 
 h = figure(2)
 hold on;

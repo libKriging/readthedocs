@@ -29,8 +29,7 @@ Just build the model:
     ```
 * Matlab/Octave
     ```octave
-    mk = MLPKriging(hidden_dims = [32, 16], d_out = 2, kernel = "gauss");
-    % later, call mk.fit(y, X, ...)
+    % no unfitted constructor in Octave / MATLAB: pass y and X (see below)
     ```
 * Julia
     ```julia
@@ -53,9 +52,8 @@ or build and fit at the same time:
     ```
 * Matlab/Octave
     ```octave
-    mk = MLPKriging(y, X, hidden_dims = [32, 16], d_out = 2, activation = "selu", ...
-                    kernel = "gauss", regmodel = "constant", normalize = false, ...
-                    optim = "BFGS4", objective = "LL", parameters = [])
+    % MLPKriging(y, X, hidden_dims, d_out, activation, kernel, regmodel, normalize, optim, objective, parameters, method)
+    mk = MLPKriging(y, X, [32, 16], 2, "selu", "gauss", "constant", false, "BFGS4", "LL", []);
     ```
 * Julia
     ```julia
@@ -78,7 +76,7 @@ Argument      |Description
 `normalize`   | Logical. If `TRUE` both `X` and `y` are normalised to $[0, 1]$ before fitting. Default `FALSE`.
 `optim`       | Optimiser: `"BFGS4"` (default: 4 joint L-BFGS-B starts on the MLP weights and $\log\theta$, run in parallel, the best kept), `"BFGSk"` for `k` starts (`"BFGS10"` for a harder fit), `"BFGS"` (a single start), `"BFGS+Adam"` (bi-level: Adam on the MLP weights, L-BFGS-B on $\log\theta$) or `"none"` (keep `parameters` unchanged). The default was `"BFGS+Adam"` up to 1.2.
 `objective`   | Objective function. Currently `"LL"` (Log-Likelihood).
-`parameters`  | Optional named list / dict of tuning parameters: `"max_iter_bfgs"`, and for `"BFGS+Adam"` `"max_iter_adam"`, `"adam_lr"`; `"calibration_folds"` (default `"5"`, `"0"` disables) sets the K-fold calibration of the predictive variance.
+`parameters`  | Optional named list / dict / struct. Entries `theta` (kernel ranges, `d_out` values) and `mlp_params` (flat network weights, see `mlp_params()`) are numeric vectors: used as is with `optim = "none"`, as starting values otherwise. The other entries are tuning options (strings): `"max_iter_bfgs"`, and for `"BFGS+Adam"` `"max_iter_adam"`, `"adam_lr"`; `"calibration_folds"` (default `"5"`, `"0"` disables) sets the K-fold calibration of the predictive variance. In Julia, `theta=` / `mlp_params=` are keywords, `parameters` holds the tuning options only. `warp_params` (the WarpKriging name) raises, as a `theta` / `mlp_params` given as a string.
 `method`      | Covariance method: only `"exact"` is implemented for `MLPKriging`.
 
 ## Details
@@ -97,6 +95,36 @@ After the fit, the predictive variance is calibrated by K-fold
 cross-validation (`calibration_folds`, default 5).
 
 $\hat\sigma^2$ and $\hat\beta$ are concentrated out analytically at every step.
+
+### Explicit kernel ranges and network weights
+
+The fitted network weights are returned flat by `mlp_params()` (their count
+follows from `hidden_dims`, `d_out` and `d`), the kernel ranges by `theta()`.
+Given back through `parameters`, with `optim = "none"`, they rebuild the same
+model without fitting:
+* Python
+    ```python
+    mk2 = MLPKriging(y, X, hidden_dims=[4], d_out=1, activation="tanh", optim="none",
+                     parameters={"theta": mk.theta(), "mlp_params": mk.mlp_params()})
+    ```
+* R
+    ```r
+    mk2 <- MLPKriging(y, X, hidden_dims = c(4L), d_out = 1L, activation = "tanh", optim = "none",
+                      parameters = list(theta = mk$theta(), mlp_params = mlp_params(mk)))
+    ```
+* Matlab/Octave
+    ```octave
+    mk2 = MLPKriging(y, X, [4], 1, "tanh", "gauss", "constant", false, "none", "LL", ...
+                     struct("theta", mk.theta(), "mlp_params", mk.mlp_params()));
+    ```
+* Julia
+    ```julia
+    mk2 = MLPKriging(y, X, [4], 1; activation="tanh", optim="none",
+                     theta=theta(mk), mlp_params=mlp_params(mk))
+    ```
+
+Up to 2.0.0-rc5 these entries were refused (Python, Octave/MATLAB) or turned
+into strings and ignored (R, Julia).
 
 ## Value
 
