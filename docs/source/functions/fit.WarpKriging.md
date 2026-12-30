@@ -15,9 +15,9 @@ parameters and the GP hyper-parameters are optimised jointly.
     wk.fit(y, X,
            regmodel   = "constant",
            normalize  = False,
-           optim      = "BFGS+Adam",
+           optim      = "BFGS",
            objective  = "LL",
-           parameters = None,
+           parameters = {},
            noise      = None)
     ```
 * R
@@ -26,30 +26,25 @@ parameters and the GP hyper-parameters are optimised jointly.
     wk$fit(y, X,
            regmodel   = "constant",
            normalize  = FALSE,
-           optim      = "BFGS+Adam",
+           optim      = "BFGS",
            objective  = "LL",
            parameters = NULL,
            noise      = NULL)
     ```
 * Matlab/Octave
     ```octave
-    % wk = WarpKriging(warping = {...}, kernel = ...)
-    wk.fit(y, X, ...
-           regmodel   = "constant", ...
-           normalize  = false, ...
-           optim      = "BFGS+Adam", ...
-           objective  = "LL", ...
-           parameters = [], ...
-           noise      = [])
+    % wk = WarpKriging(y, X, warping, kernel, ...)
+    % fit(y, X, regmodel, normalize, optim, objective, parameters, noise, method)
+    wk.fit(y, X, "constant", false, "BFGS", "LL")   % [], noise_variances as 7th, 8th arguments for known noise
     ```
 
 * Julia
     ```julia
-    # wk = WarpKriging(warping=["kumaraswamy", "kumaraswamy"], kernel="matern5_2")
-    fit(wk, y, X,
+    # wk = WarpKriging(["kumaraswamy", "kumaraswamy"], "matern5_2")
+    fit!(wk, y, X;
         regmodel   = "constant",
         normalize  = false,
-        optim      = "BFGS+Adam",
+        optim      = "BFGS",
         objective  = "LL",
         parameters = nothing,
         noise      = nothing)
@@ -64,10 +59,11 @@ Argument      |Description
 `X`     |     Numeric matrix of input design.
 `regmodel`     |     Universal Kriging linear trend: `"constant"`, `"linear"`, `"interactive"`, `"quadratic"`.
 `normalize`     |     Logical. If `TRUE` both `X` and `y` are normalised to $[0, 1]$.
-`optim`     |     Optimisation method. `"BFGS+Adam"` (default) is a bi-level optimiser: L-BFGS on $\log\theta$ inside Adam on the warp parameters. `"BFGS"` runs a joint L-BFGS-B. `"none"` keeps `parameters` unchanged.
+`optim`     |     Optimisation method: `"BFGS"` (default; joint L-BFGS-B on the warp parameters and $\theta$), `"BFGSk"` for `k` starts (e.g. `"BFGS10"`), `"BFGS+Adam"` (bi-level: Adam on the warp parameters, L-BFGS-B on $\theta$) or `"none"` (keep `parameters` as-is). The default was `"BFGS+Adam"` up to 1.2. With an `mlp_joint` warping, pass `optim = "BFGS4"` or use [`MLPKriging`](MLPKriging), whose default it is.
 `objective`     |     Objective function. Currently `"LL"` (Log-Likelihood).
-`parameters`     |     Initial values / optimiser options: optional `"sigma2"`, `"theta"`, `"max_iter_bfgs"`, `"max_iter_adam"`, `"adam_lr"`.
-`noise`     |     Either a numeric vector of per-observation noise variances, `"nugget"` to estimate a homogeneous nugget, or `NULL` (default) for noise-free interpolation.
+`parameters`     |     Initial values / optimiser options: optional `"sigma2"`, `"theta"`, `"max_iter_bfgs"`, `"max_iter_adam"`, `"adam_lr"`, `"calibration_folds"` (K-fold calibration of the predictive variance of an `mlp_joint` warping, default 5, 0 disables).
+`noise`     |     Either a numeric vector of per-observation noise variances, `"nugget"` to estimate a homogeneous nugget, or `NULL` (default) for noise-free interpolation. An empty vector (`numeric(0)`, `[]`, an empty array) also means no noise; up to 2.0.0-rc5 it raised "parameters.noise has 0 elements but y has n".
+`method`     |     Covariance method: only `"exact"` is implemented for `WarpKriging`.
 
 
 ## Details

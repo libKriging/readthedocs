@@ -21,13 +21,13 @@ Update a `Kriging` model object with new points (added permanently).
 * Matlab/Octave
     ```octave
     % k = Kriging(...)
-    k.update(y_u, X_u, refit = true)
+    k.update(y_u, X_u, true)   % (y_u, X_u, refit); heterogeneous noise: (y_u, noise_u, X_u, refit)
     ```
 
 * Julia
     ```julia
     # k = Kriging(...)
-    update(k, y_u, X_u, refit=true)
+    update!(k, y_u, X_u; refit=true)
     ```
 
 ## Arguments

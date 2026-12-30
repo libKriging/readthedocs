@@ -19,7 +19,7 @@ k_py = lk.Kriging(y, X, "gauss")
 print(k_py.summary())
 
 # you can also check logLikelihood using:
-# def ll(t): return k_py.logLikelihoodFun(t,False,False)[0]
+# def ll(t): return k_py.logLikelihoodFun(np.array([t]))[0]
 # t = np.arange(0,1,1/99); pyplot.figure(1); pyplot.plot(t, [ll(ti) for ti in t]); pyplot.show()
 
 x = np.linspace(0, 1, 101)
@@ -84,7 +84,7 @@ disp(k_m.summary());
 % you can also check logLikelihood using:
 % function llt = ll (tt) global k_m; llt=k_m.logLikelihoodFun(tt); endfunction; t=0:(1/99):1; plot(t,arrayfun(@ll,t))
 
-x = reshape(0:(1/99):1,101,1);
+x = reshape(0:(1/100):1,101,1);
 [p_mean, p_stdev] = k_m.predict(x, true, false);
 h = figure(1)
 
@@ -96,7 +96,7 @@ poly = fill([x; flip(x)], [(p_mean-2*p_stdev); flip(p_mean+2*p_stdev)],'b');
 set( poly, 'facealpha', 0.2);
 hold off;
 
-s = k_m.simulate(int32(10),int32(123), x);
+s = k_m.simulate(int32(10), int32(123), x, false);   % (nsim, seed, x, will_update)
 
 h = figure(2)
 hold on;
@@ -109,21 +109,21 @@ hold off;
 ```
 * Julia:
 ```julia
-using jlibkriging
+using JLibKriging
 using Plots
 
-X = [0.0, 0.25, 0.5, 0.75, 1.0]
+X = reshape([0.0, 0.25, 0.5, 0.75, 1.0], :, 1)
 f(x) = 1 - 1/2 * (sin(12*x)/(1+x) + 2*cos(7*x)*x^5 + 0.7)
-y = f.(X)
+y = vec(f.(X))
 
 k_jl = Kriging(y, X, "gauss")
-println(summary(k_jl))
+println(JLibKriging.summary(k_jl))
 
 # you can also check logLikelihood using:
-# ll(t) = logLikelihoodFun(k_jl, [t])[1]; plot(0:0.01:1, ll.(0:0.01:1))
+# ll(t) = log_likelihood_fun(k_jl, [t]).ll; plot(0:0.01:1, ll.(0:0.01:1))
 
-x = collect(range(0, 1, length=101))
-p = predict(k_jl, x, return_stdev=true)
+x = reshape(collect(range(0, 1, length=101)), :, 1)
+p = predict(k_jl, x; return_stdev=true)
 
 plot(x, f.(x), label="f")
 scatter!(X, f.(X), label="data")
@@ -132,7 +132,7 @@ plot!(x, p.mean .- 2 .* p.stdev,
       fillrange = p.mean .+ 2 .* p.stdev,
       alpha=0.2, color=:blue, label="±2σ")
 
-s = simulate(k_jl, nsim=10, seed=123, x)
+s = simulate(k_jl, 10, 123, x)
 
 plot(x, f.(x), label="f")
 scatter!(X, f.(X), label="data")

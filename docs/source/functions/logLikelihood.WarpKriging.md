@@ -21,13 +21,13 @@ Get the Maximised Log-Likelihood of a `WarpKriging` Model Object.
 * Matlab/Octave
     ```octave
     % wk = WarpKriging(...)
-    wk.logLikelihood()
+    ll = wk.logLikelihood()
     ```
 
 * Julia
     ```julia
     # wk = WarpKriging(...)
-    ll = logLikelihood(wk)
+    ll = log_likelihood(wk)
     ```
 
 

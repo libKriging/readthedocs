@@ -22,13 +22,13 @@ in the warped feature space $\Phi(\mathbf{x})$.
 * Matlab/Octave
     ```octave
     % wk = WarpKriging(...)
-    wk.predict(x, return_stdev = true, return_cov = false, return_deriv = false)
+    [mean, stdev] = wk.predict(x, true, false, false)   % (x, return_stdev, return_cov, return_deriv)
     ```
 
 * Julia
     ```julia
     # wk = WarpKriging(...)
-    p = predict(wk, x, return_stdev=true, return_cov=false, return_deriv=false)
+    p = predict(wk, x; return_stdev=true, return_cov=false, return_deriv=false)
     println(p.mean)
     println(p.stdev)
     ```

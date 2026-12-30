@@ -23,7 +23,7 @@ $(\sigma^2, \theta, \beta)$ by maximising the marginal log-likelihood.
 Just build the model:
 * Python
     ```python
-    wk = WarpKriging(warping = ["kumaraswamy", "kumaraswamy"], kernel = "matern5_2", noise = None)
+    wk = WarpKriging(warping = ["kumaraswamy", "kumaraswamy"], kernel = "matern5_2")
     # later, call wk.fit(y, X, ..., noise = None)
     ```
 * R
@@ -33,8 +33,7 @@ Just build the model:
     ```
 * Matlab/Octave
     ```octave
-    wk = WarpKriging(warping = {"kumaraswamy", "kumaraswamy"}, kernel = "matern5_2", noise = [])
-    % later, call wk.fit(y, X, ..., noise = [])
+    % no unfitted constructor in Octave / MATLAB: pass y and X (see below)
     ```
 
 or, build and fit at the same time:
@@ -46,9 +45,9 @@ or, build and fit at the same time:
         kernel     = "matern5_2",
         regmodel   = "constant",
         normalize  = False,
-        optim      = "BFGS+Adam",
+        optim      = "BFGS",
         objective  = "LL",
-        parameters = None,
+        parameters = {},
         noise      = None,
     )
     ```
@@ -60,7 +59,7 @@ or, build and fit at the same time:
       kernel     = "matern5_2",
       regmodel   = "constant",
       normalize  = FALSE,
-      optim      = "BFGS+Adam",
+      optim      = "BFGS",
       objective  = "LL",
       parameters = NULL,
       noise      = NULL
@@ -68,33 +67,23 @@ or, build and fit at the same time:
     ```
 * Matlab/Octave
     ```octave
-    wk = WarpKriging( ...
-      y, X, ...
-      warping    = {"kumaraswamy", "kumaraswamy"}, ...
-      kernel     = "matern5_2", ...
-      regmodel   = "constant", ...
-      normalize  = false, ...
-      optim      = "BFGS+Adam", ...
-      objective  = "LL", ...
-      parameters = [], ...
-      noise      = [] ...
-    )
+    % WarpKriging(y, X, warping, kernel, regmodel, normalize, optim, objective, parameters, noise, method)
+    wk = WarpKriging(y, X, {"kumaraswamy", "kumaraswamy"}, "matern5_2", "constant", false, "BFGS", "LL");
+    % known noise variances: 10th argument noise (a vector; [] or leaving it out means no noise)
     ```
 
 * Julia
     ```julia
-    using jlibkriging
+    using JLibKriging
     # build only
-    wk = WarpKriging(warping=["kumaraswamy", "kumaraswamy"], kernel="matern5_2", noise=nothing)
-    # later, call fit(wk, y, X, ..., noise=nothing)
+    wk = WarpKriging(["kumaraswamy", "kumaraswamy"], "matern5_2")
+    # later, call fit!(wk, y, X; ..., noise=nothing)
 
     # or build and fit at the same time
-    wk = WarpKriging(y, X,
-                     warping=["kumaraswamy", "kumaraswamy"],
-                     kernel="matern5_2",
+    wk = WarpKriging(y, X, ["kumaraswamy", "kumaraswamy"], "matern5_2";
                      regmodel="constant",
                      normalize=false,
-                     optim="BFGS+Adam",
+                     optim="BFGS",
                      objective="LL",
                      parameters=nothing,
                      noise=nothing)
@@ -111,10 +100,11 @@ Argument      |Description
 `kernel`     |     Base covariance model applied in the warped feature space: `"gauss"`, `"exp"`, `"matern3_2"`, `"matern5_2"`.
 `regmodel`     |     Universal Kriging linear trend: `"constant"`, `"linear"`, `"interactive"`, `"quadratic"`.
 `normalize`     |     Logical. If `TRUE` both the input matrix `X` and the response `y` are normalized to take values in the interval $[0, 1]$.
-`optim`     |     Optimisation method used to fit warp and GP hyper-parameters jointly. Possible values are: `"BFGS+Adam"` (bi-level: L-BFGS on $\log\theta$ inside Adam on the warp parameters — the default), `"BFGS"` (joint L-BFGS-B on all parameters) and `"none"` (keep `parameters` as-is).
+`optim`     |     Optimisation method: `"BFGS"` (default; joint L-BFGS-B on the warp parameters and $\theta$), `"BFGSk"` for `k` starts (e.g. `"BFGS10"`), `"BFGS+Adam"` (bi-level: Adam on the warp parameters, L-BFGS-B on $\theta$) or `"none"` (keep `parameters` as-is). The default was `"BFGS+Adam"` up to 1.2. With an `mlp_joint` warping, pass `optim = "BFGS4"` or use [`MLPKriging`](MLPKriging), whose default it is.
 `objective`     |     Character giving the objective function to optimise. Currently `"LL"` (Log-Likelihood).
-`parameters`     |     Initial values and options for the optimiser. Named list / dict with optional entries `"sigma2"`, `"theta"`, `"max_iter_bfgs"`, `"max_iter_adam"`, `"adam_lr"`.
-`noise`     |     Either a numeric vector of per-observation noise variances, `"nugget"` to estimate a homogeneous nugget, or `NULL` (default) for noise-free interpolation.
+`parameters`     |     Initial values and options for the optimiser. Named list / dict with optional entries `"sigma2"`, `"theta"`, `"max_iter_bfgs"`, `"max_iter_adam"`, `"adam_lr"`, `"calibration_folds"` (K-fold calibration of the predictive variance of an `mlp_joint` warping, default 5, 0 disables).
+`noise`     |     Either a numeric vector of per-observation noise variances, `"nugget"` to estimate a homogeneous nugget, or `NULL` (default) for noise-free interpolation. An empty vector (`numeric(0)`, `[]`, an empty array) also means no noise; up to 2.0.0-rc5 it raised "parameters.noise has 0 elements but y has n".
+`method`     |     Covariance method: only `"exact"` is implemented for `WarpKriging`.
 
 
 ## Warping specifications
@@ -144,11 +134,11 @@ Defaults for omitted sub-arguments: `"neural_mono"` → `"neural_mono(8)"`,
 The warped representation $\Phi(\mathbf{x})$ is the concatenation of all
 per-variable outputs. The GP kernel then operates in this warped space.
 
-The default optimiser is a **bi-level strategy**: an outer Adam loop
-updates the warp parameters, while an inner L-BFGS loop optimises
-$\log\theta$ with analytical gradients. The variance $\sigma^2$ and trend
-coefficients $\beta$ are concentrated out (computed analytically) at each
-step.
+The default optimiser `"BFGS"` runs one joint L-BFGS-B on the warp
+parameters and $\log\theta$, with analytical gradients; `"BFGS+Adam"`
+alternates an outer Adam loop on the warp parameters with an inner L-BFGS
+loop on $\log\theta$. The variance $\sigma^2$ and trend coefficients $\beta$
+are concentrated out (computed analytically) at each step.
 
 Reference:
 * Garrido-Merchán & Hernández-Lobato (2020), *Dealing with categorical

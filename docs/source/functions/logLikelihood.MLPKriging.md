@@ -20,7 +20,7 @@ Return the log-likelihood evaluated at the fitted hyper-parameters.
 * Julia
     ```julia
     # mk = MLPKriging(...)
-    ll = logLikelihood(mk)
+    ll = log_likelihood(mk)
     ```
 
 ## Arguments

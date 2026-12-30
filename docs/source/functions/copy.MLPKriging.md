@@ -35,7 +35,9 @@ None     | `copy()` duplicates the current model object without additional argum
 
 ## Details
 
-The returned model is independent from the original one, including the fitted MLP parameters and GP hyper-parameters.
+The returned model is the same model, independent from the original one: data, network weights, kernel ranges, variance, trend, settings (`optim`, `regmodel`, `normalize`, tuning options), fitted or not. No refit is done: the copy predicts as the original.
+
+Up to 2.0.0-rc5, `copy()` built a new model and refitted it on the data with the default options, so the copy could predict otherwise.
 
 ## Value
 

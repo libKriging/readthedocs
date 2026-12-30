@@ -13,7 +13,7 @@ fit, plus the new input points and their values given as argument (knonw as 'upd
 * Python
     ```python
     # k = Kriging(...)
-    # k.simulate(nsim = 1, seed = 123, x = x, will_update = True)
+    # k.simulate(nsim = 1, seed = 123, X = x, will_update = True)
     k.update_simulate(y_u, X_u)
     ```
 * R
@@ -25,14 +25,14 @@ fit, plus the new input points and their values given as argument (knonw as 'upd
 * Matlab/Octave
     ```octave
     % k = Kriging(...)
-    % k.simulate(nsim = 1, seed = 123, x = x, will_update = true)
-    k.update_simulate(y_u, X_u)
+    % s = k.simulate(int32(1), int32(123), x, true)   % will_update = true
+    s_u = k.update_simulate(y_u, X_u)   % heterogeneous noise: (y_u, noise_u, X_u)
     ```
 
 * Julia
     ```julia
     # k = Kriging(...)
-    # simulate(k, nsim=1, seed=123, x=x, will_update=true)
+    # simulate(k, 1, 123, x; will_update=true)
     update_simulate(k, y_u, X_u)
     ```
 

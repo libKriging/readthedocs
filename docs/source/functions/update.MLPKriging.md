@@ -19,12 +19,12 @@ Update an `MLPKriging` model with new observations (permanently added to the dat
 * Matlab/Octave
     ```octave
     % mk = MLPKriging(...)
-    mk.update(y_u, X_u, refit = true)
+    mk.update(y_u, X_u, true)   % (y_u, X_u [, refit])
     ```
 * Julia
     ```julia
     # mk = MLPKriging(...)
-    update(mk, y_u, X_u, refit=true)
+    update!(mk, y_u, X_u; refit=true)
     ```
 
 ## Arguments

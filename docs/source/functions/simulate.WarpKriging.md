@@ -11,7 +11,7 @@ Simulate from a `WarpKriging` Model Object.
 * Python
     ```python
     # wk = WarpKriging(...)
-    wk.simulate(nsim = 1, seed = 123, x)
+    wk.simulate(nsim = 1, seed = 123, X = x)
     ```
 * R
     ```r
@@ -21,13 +21,13 @@ Simulate from a `WarpKriging` Model Object.
 * Matlab/Octave
     ```octave
     % wk = WarpKriging(...)
-    wk.simulate(nsim = 1, seed = 123, x)
+    s = wk.simulate(int32(1), int32(123), x, false)   % (nsim, seed, x [, will_update [, with_noise]])
     ```
 
 * Julia
     ```julia
     # wk = WarpKriging(...)
-    s = simulate(wk, nsim=1, seed=123, x)
+    s = simulate(wk, 1, 123, x)
     ```
 
 
@@ -39,6 +39,7 @@ Argument      |Description
 `seed`     |     Random seed used.
 `x`     |     Points in model input space (original, un-warped) where to simulate.
 `will_update` |     Logical. Set to `TRUE` if `update_simulate(...)` will be called afterwards.
+`with_noise`  |     Optional observation-noise **variances** at `x` (a scalar or one per row of `x`), added to the latent paths as independent $\mathcal{N}(0, \texttt{with\_noise})$ draws; `NULL` / omitted: the latent process. New in 2.0. Octave / MATLAB: 5th positional argument, after `will_update`.
 
 ## Details
 

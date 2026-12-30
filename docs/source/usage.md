@@ -22,7 +22,7 @@ y = ...
 # build & fit a model
 k = Kriging(y, X, kernel="gauss", noise=None)
 # display model
-print(k)
+print(k.summary())
 
 # setup another (dense) input sample
 x = ...
@@ -31,7 +31,7 @@ x = ...
 p = k.predict(x, return_stdev=True)
 
 # and/or simulate at x
-s = k.simulate(nsim=10, seed=123, x=x)
+s = k.simulate(nsim=10, seed=123, X=x)
 ```
 
 ## Basic demo
@@ -64,21 +64,24 @@ complementary tools, from the most to the least data-preserving:
   mean, stdev = nk.predict(Xt, True)
   ```
 
-* [`objective="LLVecchia(m)"`](functions/vecchia.Kriging.md) — fit a plain `Kriging`
+* [`method="vecchia(m)"`](functions/vecchia.Kriging.md) — fit a plain `Kriging`
   with the Vecchia approximated log-likelihood ($O(n\,m^3)$ per evaluation).
-  Best for low-to-moderate input dimension ($d \lesssim 5$).
+  Best for low-to-moderate input dimension ($d \lesssim 5$). The method is
+  then explicit at every step (`predict`, `simulate`, ...).
 
   ```python
-  k = lk.Kriging(y, X, "matern5_2", objective="LLVecchia(30)")
+  k = lk.Kriging(y, X, "matern5_2", method="vecchia(30)")
+  mean, stdev, *_ = k.predict(Xt, return_stdev=True, method="vecchia")
   ```
 
-* [`objective="LLNystrom(k)"`](functions/nystrom.Kriging.md) — fit a plain
+* [`method="nystrom(k)"`](functions/nystrom.Kriging.md) — fit a plain
   `Kriging` with a global rank-$k$ Nystrom approximation of the covariance
   ($O(n\,k^2)$ per evaluation, via the Woodbury identity). A global
   alternative to Vecchia that does not rely on a nearest-neighbor structure.
 
   ```python
-  k = lk.Kriging(y, X, "matern5_2", objective="LLNystrom(50)")
+  k = lk.Kriging(y, X, "matern5_2", method="nystrom(50)")
+  mean, stdev, *_ = k.predict(Xt, return_stdev=True, method="nystrom")
   ```
 
 * [`subsetOfData`](functions/subsetOfData.Kriging.md) — the cheapest option:
@@ -117,7 +120,7 @@ import numpy as np
 
 class KrigingEstimator(BaseEstimator):
   def __init__(self, kernel="matern3_2", regmodel="constant", normalize=False,
-               optim="BFGS", objective="LL", noise=None, parameters=None):
+               optim="BFGS4", objective="LL", noise=None, parameters={}):
     self.kernel = kernel
     self.regmodel = regmodel
     self.normalize = normalize
@@ -138,20 +141,21 @@ class KrigingEstimator(BaseEstimator):
     return self
 
   def predict(self, X, return_std=False, return_cov=False):
-    pred = self.kriging.predict(X, return_std, return_cov, False)
+    mean, stdev, cov, _, _ = self.kriging.predict(X, return_std, return_cov, False)
     if return_cov:
-      return pred["mean"], pred["cov"]
+      return mean, cov
     if return_std:
-      return pred["mean"], pred["stdev"]
-    return pred["mean"]
+      return mean, stdev
+    return mean
 
   def sample_y(self, X, n_samples=1, random_state=0):
-    return self.kriging.simulate(nsim=n_samples, seed=random_state, x=X)
+    return self.kriging.simulate(nsim=n_samples, seed=random_state, X=X)
 
   def log_marginal_likelihood(self, theta=None, eval_gradient=False):
     if theta is None:
       return self.kriging.logLikelihood()
-    return self.kriging.logLikelihoodFun(theta, eval_gradient, False)
+    ll, grad = self.kriging.logLikelihoodFun(theta, return_grad=eval_gradient)
+    return (ll, grad) if eval_gradient else ll
 ```
 
 ## More examples

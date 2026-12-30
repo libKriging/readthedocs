@@ -21,12 +21,12 @@ Get the Maximized Log-Likelihood of a `Kriging` Model Object
 * Matlab/Octave
     ```octave
     % k = Kriging(...)
-    k.logLikelihood()
+    ll = k.logLikelihood()   % or k.logLikelihood("vecchia") / ("nystrom") after such a fit
     ```
 * Julia
     ```julia
     # k = Kriging(...)
-    ll = logLikelihood(k)
+    ll = log_likelihood(k)
     ```
 
 ## Details

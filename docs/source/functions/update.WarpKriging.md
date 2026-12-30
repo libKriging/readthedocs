@@ -21,13 +21,13 @@ Update a `WarpKriging` model with new observations.
 * Matlab/Octave
     ```octave
     % wk = WarpKriging(...)
-    wk.update(y_u, X_u, refit = true)
+    wk.update(y_u, X_u, true)   % (y_u, X_u [, refit [, noise_u]])
     ```
 
 * Julia
     ```julia
     # wk = WarpKriging(...)
-    update(wk, y_u, X_u, refit=true)
+    update!(wk, y_u, X_u; refit=true)
     ```
 
 ## Arguments
