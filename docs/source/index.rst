@@ -3,6 +3,29 @@ libKriging
 
 libKriging is a C++ library for Kriging / Gaussian process regression.
 
+`Gallery of examples <https://libkriging.github.io/gallery/>`_ ·
+`Slides (PDF) <https://github.com/libKriging/.github/blob/presentation-pdf/TL_DR.pdf>`_ ·
+`Source code <https://github.com/libKriging/libKriging>`_ ·
+`Releases <https://github.com/libKriging/libKriging/releases>`_
+
+.. Images served by https://github.com/libKriging/.github: the slides preview is rebuilt there with the PDF
+
+.. container:: home-cards
+
+   .. figure:: https://raw.githubusercontent.com/libKriging/.github/main/presentation/img/site-gallery.png
+      :alt: Gallery of libKriging examples
+      :target: https://libkriging.github.io/gallery/
+
+      **Gallery of examples**: executed notebooks in Python, R, Octave and Julia,
+      each compared with a reference
+
+   .. figure:: https://raw.githubusercontent.com/libKriging/.github/presentation-pdf/libKriging-slides.png
+      :alt: Slides of the libKriging 2 presentation
+      :target: https://github.com/libKriging/.github/blob/presentation-pdf/TL_DR.pdf
+
+      **libKriging 2 slides (PDF)**: features, mathematical background, Python examples,
+      comparison with other packages
+
 Main features of libKriging are:
 
 * Standard implementations of the most common Kriging models:
