@@ -18,7 +18,8 @@ and the *Breaking changes* of the
   ```bash
   pip install pylibkriging
   ```
-* **R** (CRAN)
+* **R** (CRAN, still version 1.2; for 2.0.0, use the archives of the
+  [release](https://github.com/libKriging/libKriging/releases/tag/v2.0.0) or the GitHub version below)
   ```r
   install.packages("rlibkriging")
   ```
@@ -39,11 +40,15 @@ and the *Breaking changes* of the
 * **Julia** ([JLibKriging.jl](https://github.com/libKriging/JLibKriging.jl))
   ```julia
   import Pkg
-  Pkg.add(url="https://github.com/libKriging/JLibKriging.jl")
-  # once registered on Julia's General registry: Pkg.add("JLibKriging")
+  Pkg.add(url="https://github.com/libKriging/JLibKriging.jl", rev="v2.0.0")
   ```
-  This builds libKriging from source at install time (a few minutes; needs a
-  C++17 compiler and BLAS/LAPACK), the same way `rlibkriging` does for R. To
+  The package is installed from its URL (it is not in Julia's General registry).
+  This builds libKriging from source at install time (a few minutes), the same way
+  `rlibkriging` does for R. It needs a C++17 compiler (on Windows: MinGW-w64, with
+  `gcc` and `mingw32-make` in the `PATH`); CMake and BLAS/LAPACK are provided.
+  Without `rev`, it follows the development version of libKriging. See the
+  [README of JLibKriging.jl](https://github.com/libKriging/JLibKriging.jl#installation)
+  to update it or to declare it in a project. To
   work on the Julia binding itself instead, build libKriging with the Julia
   binding enabled and develop the package from the binding directory:
   ```bash
